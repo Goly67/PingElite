@@ -30,11 +30,6 @@ body {
   min-height: 100vh;
 }
 
-table, td {
-    font-family: "Segoe UI Emoji", "Noto Color Emoji", "Apple Color Emoji", sans-serif;
-}
-
-
 /* Added flex layout to ensure footer stays at bottom */
 main,
 section {
@@ -831,31 +826,25 @@ section {
 .matches-filters {
   display: flex;
   gap: 1.5rem;
-  margin-bottom: 2rem;
   flex-wrap: wrap;
   max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.filter-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  margin: 0 auto 2rem; /* combined top/bottom and auto horizontal */
+  padding: 0 1rem;     /* give some spacing on small screens */
 }
 
 .filter-group label {
   font-weight: 600;
   font-size: 0.95rem;
   color: #fff;
+  margin-bottom: 0.25rem; /* add small space from select */
 }
 
 .filter-group select {
   padding: 0.7rem 1rem;
-  background: var(--dark);
+  background: var(--primary); /* slightly lighter than dark to pop */
   border: 1px solid var(--border);
-  color: white;
-  border-radius: 6px;
+  color: #fff;
+  border-radius: 8px;
   cursor: pointer;
   font-family: "Poppins", sans-serif;
   font-weight: 500;
