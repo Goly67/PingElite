@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tournaments - PingElite</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">⚡ PingElite</div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+                <a href="tournaments.html" class="nav-link active">Tournaments</a>
+                <a href="matches.html" class="nav-link">Live Matches</a>
+                <a href="login.html" class="nav-link btn-primary">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1>Live Tournaments</h1>
+        <p>Compete in prestigious events</p>
+    </header>
+
+    <section class="tournaments-section">
+        <div class="tournament-filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="upcoming">Upcoming</button>
+            <button class="filter-btn" data-filter="live">Live</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+
+        <div class="tournaments-grid" id="tournamentsGrid"></div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2025 PingElite. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        const demoTournaments = [
+            { 
+                id: 1, 
+                name: 'World Championship 2025', 
+                status: 'live', 
+                date: 'Jan 15-30, 2025',
+                location: 'Shanghai, China',
+                participants: 128,
+                maxParticipants: 256
+            },
+            { 
+                id: 2, 
+                name: 'European Open', 
+                status: 'upcoming', 
+                date: 'Feb 10-25, 2025',
+                location: 'Berlin, Germany',
+                participants: 64,
+                maxParticipants: 128
+            },
+            { 
+                id: 3, 
+                name: 'Asian Series', 
+                status: 'live', 
+                date: 'Jan 20-Feb 5, 2025',
+                location: 'Tokyo, Japan',
+                participants: 96,
+                maxParticipants: 160
+            },
+            { 
+                id: 4, 
+                name: 'Pro League 2024', 
+                status: 'completed', 
+                date: 'Dec 1-20, 2024',
+                location: 'Dubai, UAE',
+                participants: 256,
+                maxParticipants: 256
+            },
+            { 
+                id: 5, 
+                name: 'Americas Cup', 
+                status: 'upcoming', 
+                date: 'Mar 5-20, 2025',
+                location: 'Rio de Janeiro, Brazil',
+                participants: 48,
+                maxParticipants: 96
+            }
+        ];
+
+        function loadTournaments() {
+            const grid = document.getElementById('tournamentsGrid');
+            grid.innerHTML = '';
+            demoTournaments.forEach(tournament => {
+                const card = document.createElement('div');
+                card.className = 'tournament-card';
+                card.innerHTML = `
+                    <div class="tournament-header">
+                        <h3>${tournament.name}</h3>
+                        <span class="status ${tournament.status}">${tournament.status}</span>
+                    </div>
+                    <p class="tournament-date">📅 ${tournament.date}</p>
+                    <p class="tournament-location">📍 ${tournament.location}</p>
+                    <p class="tournament-players">👥 ${tournament.participants}/${tournament.maxParticipants} Players</p>
+                    <button class="btn btn-small btn-secondary" onclick="alert('Tournament details coming soon!')">View Details</button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        loadTournaments();
+
+        // Filter functionality
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                const filter = e.target.dataset.filter;
+                const filtered = filter === 'all' ? demoTournaments : demoTournaments.filter(t => t.status === filter);
+                const grid = document.getElementById('tournamentsGrid');
+                grid.innerHTML = '';
+                filtered.forEach(tournament => {
+                    const card = document.createElement('div');
+                    card.className = 'tournament-card';
+                    card.innerHTML = `
+                        <div class="tournament-header">
+                            <h3>${tournament.name}</h3>
+                            <span class="status ${tournament.status}">${tournament.status}</span>
+                        </div>
+                        <p class="tournament-date">📅 ${tournament.date}</p>
+                        <p class="tournament-location">📍 ${tournament.location}</p>
+                        <p class="tournament-players">👥 ${tournament.participants}/${tournament.maxParticipants} Players</p>
+                        <button class="btn btn-small btn-secondary" onclick="alert('Tournament details coming soon!')">View Details</button>
+                    `;
+                    grid.appendChild(card);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

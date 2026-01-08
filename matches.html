@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Matches - PingElite</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">⚡ PingElite</div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+                <a href="tournaments.html" class="nav-link">Tournaments</a>
+                <a href="matches.html" class="nav-link active">Live Matches</a>
+                <a href="login.html" class="nav-link btn-primary">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1>Live Matches</h1>
+        <p>Watch matches in real-time</p>
+    </header>
+
+    <section class="matches-section">
+        <div class="matches-container" id="matchesContainer"></div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2025 PingElite. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        const demoMatches = [
+            { 
+                id: 1, 
+                player1: 'Zhang Wei', 
+                player2: 'Timo Boll', 
+                score1: 3, 
+                score2: 1,
+                videoId: 'jNQXAC9IVRw'
+            },
+            { 
+                id: 2, 
+                player1: 'Ma Long', 
+                player2: 'Fan Zhendong', 
+                score1: 2, 
+                score2: 2,
+                videoId: 'dQw4w9WgXcQ'
+            },
+            { 
+                id: 3, 
+                player1: 'Dimitrij Ovtcharov', 
+                player2: 'Hugo Calderano', 
+                score1: 1, 
+                score2: 0,
+                videoId: '9bZkp7q19f0'
+            }
+        ];
+
+        function loadMatches() {
+            const container = document.getElementById('matchesContainer');
+            container.innerHTML = '';
+            demoMatches.forEach(match => {
+                const card = document.createElement('div');
+                card.className = 'match-card live';
+                card.innerHTML = `
+                    <div class="live-badge">🔴 LIVE</div>
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/${match.videoId}?autoplay=1" 
+                                allowfullscreen="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+                        </iframe>
+                    </div>
+                    <div class="match-players">
+                        <div class="player">
+                            <h4>${match.player1}</h4>
+                            <div class="score">${match.score1}</div>
+                        </div>
+                        <div class="vs">VS</div>
+                        <div class="player">
+                            <h4>${match.player2}</h4>
+                            <div class="score">${match.score2}</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-small btn-primary" onclick="window.location.href='matches/${match.id}'">Full Match</button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        loadMatches();
+    </script>
+</body>
+</html>

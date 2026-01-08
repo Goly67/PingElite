@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Leaderboard - PingElite</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">⚡ PingElite</div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="leaderboard.html" class="nav-link active">Leaderboard</a>
+                <a href="tournaments.html" class="nav-link">Tournaments</a>
+                <a href="matches.html" class="nav-link">Live Matches</a>
+                <a href="login.html" class="nav-link btn-primary">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1>Global Leaderboard</h1>
+        <p>Top Players Worldwide</p>
+    </header>
+
+    <section class="leaderboard-section">
+        <div class="filters">
+            <select id="regionFilter" class="filter-select">
+                <option value="all">All Regions</option>
+                <option value="europe">Europe</option>
+                <option value="asia">Asia</option>
+                <option value="americas">Americas</option>
+            </select>
+            <select id="timeFilter" class="filter-select">
+                <option value="all-time">All Time</option>
+                <option value="monthly">This Month</option>
+                <option value="weekly">This Week</option>
+            </select>
+        </div>
+
+        <table class="leaderboard-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Player</th>
+                    <th>ELO Rating</th>
+                    <th>Win Rate</th>
+                    <th>Matches</th>
+                    <th>Country</th>
+                </tr>
+            </thead>
+            <tbody id="leaderboardBody"></tbody>
+        </table>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2025 PingElite. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        const demoPlayers = [
+            { id: 1, name: 'Zhang Wei', elo: 2856, wins: 187, losses: 23, country: '🇨🇳' },
+            { id: 2, name: 'Timo Boll', elo: 2741, wins: 156, losses: 34, country: '🇩🇪' },
+            { id: 3, name: 'Ma Long', elo: 2698, wins: 142, losses: 41, country: '🇨🇳' },
+            { id: 4, name: 'Fan Zhendong', elo: 2654, wins: 138, losses: 45, country: '🇨🇳' },
+            { id: 5, name: 'Dimitrij Ovtcharov', elo: 2612, wins: 124, losses: 52, country: '🇩🇪' },
+            { id: 6, name: 'Hugo Calderano', elo: 2578, wins: 118, losses: 58, country: '🇧🇷' },
+            { id: 7, name: 'Tomokazu Harimoto', elo: 2534, wins: 112, losses: 64, country: '🇯🇵' },
+            { id: 8, name: 'Matteo Muller', elo: 2489, wins: 108, losses: 71, country: '🇮🇹' },
+            { id: 9, name: 'Félix Lebrun', elo: 2445, wins: 101, losses: 78, country: '🇫🇷' },
+            { id: 10, name: 'Jonatan Groth', elo: 2401, wins: 95, losses: 85, country: '🇸🇪' }
+        ];
+
+        function loadLeaderboard() {
+            const tbody = document.getElementById('leaderboardBody');
+            tbody.innerHTML = '';
+            demoPlayers.forEach((player, index) => {
+                const row = document.createElement('tr');
+                row.className = 'leaderboard-row';
+                const winRate = ((player.wins / (player.wins + player.losses)) * 100).toFixed(1);
+                row.innerHTML = `
+                    <td class="rank">${index + 1}</td>
+                    <td class="player-name">${player.name}</td>
+                    <td class="elo">${player.elo}</td>
+                    <td class="win-rate">${winRate}%</td>
+                    <td class="matches">${player.wins + player.losses}</td>
+                    <td class="country">${player.country}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        loadLeaderboard();
+    </script>
+</body>
+</html>

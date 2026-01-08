@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leaderboard - Table Tennis Platform</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container">
+      <div class="navbar-brand">
+        <h1>🏓 Table Tennis Pro</h1>
+      </div>
+      <nav class="navbar-menu">
+        <a href="/">Home</a>
+        <a href="/leaderboard.html">Leaderboard</a>
+        <a href="/tournaments.html">Tournaments</a>
+        <a href="/login.html" class="btn-primary">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Global ELO Leaderboard</h2>
+    <div class="leaderboard-filters">
+      <input type="text" id="searchInput" placeholder="Search players...">
+      <select id="filterRole">
+        <option value="">All Roles</option>
+        <option value="player">Players</option>
+        <option value="coach">Coaches</option>
+      </select>
+    </div>
+    <div class="leaderboard-table" id="leaderboardTable"></div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Table Tennis Pro. All rights reserved.</p>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/leaderboard.js"></script>
+</body>
+</html>

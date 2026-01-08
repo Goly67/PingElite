@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Table Tennis Platform</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container">
+      <div class="navbar-brand">
+        <h1>🏓 Table Tennis Pro</h1>
+      </div>
+      <nav class="navbar-menu">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/profile.html">Profile</a>
+        <a href="#" id="logoutBtn">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Dashboard</h2>
+    <div class="dashboard-grid">
+      <div class="card">
+        <h3>My Stats</h3>
+        <p>Wins: <span id="winCount">0</span></p>
+        <p>Losses: <span id="lossCount">0</span></p>
+        <p>ELO Rating: <span id="eloRating">1200</span></p>
+      </div>
+      <div class="card">
+        <h3>Upcoming Matches</h3>
+        <div id="upcomingMatches"></div>
+      </div>
+      <div class="card">
+        <h3>Recent Results</h3>
+        <div id="recentResults"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Table Tennis Pro. All rights reserved.</p>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

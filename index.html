@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PingElite - Professional Table Tennis Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">⚡ PingElite</div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+                <a href="tournaments.html" class="nav-link">Tournaments</a>
+                <a href="matches.html" class="nav-link">Live Matches</a>
+                <a href="login.html" class="nav-link btn-primary">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Master the Game</h1>
+            <p class="hero-subtitle">Real-time scoring, global rankings, and competitive tournaments</p>
+            <div class="hero-buttons">
+                <button class="btn btn-large btn-primary" onclick="window.location.href='sign-up.html'">Join Now</button>
+                <button class="btn btn-large btn-secondary" onclick="window.location.href='leaderboard.html'">View Rankings</button>
+            </div>
+        </div>
+        <div class="hero-background">
+            <div class="ping-pong-ball"></div>
+            <div class="paddle"></div>
+        </div>
+    </header>
+
+    <section class="features">
+        <h2>Why Choose PingElite?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Live Scoring</h3>
+                <p>Real-time match scoring with instant leaderboard updates</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Global Rankings</h3>
+                <p>Compete globally and track your ELO rating</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚙️</div>
+                <h3>Tournament Management</h3>
+                <p>Organize and manage tournaments with ease</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Player Stats</h3>
+                <p>Detailed analytics on your performance</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="recent-matches">
+        <h2>Live Matches</h2>
+        <div class="matches-container" id="recentMatches"></div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2025 PingElite. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Table Tennis Platform</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container">
+      <div class="navbar-brand">
+        <h1>🏓 Table Tennis Pro</h1>
+      </div>
+      <nav class="navbar-menu">
+        <a href="/">Home</a>
+        <a href="/leaderboard.html">Leaderboard</a>
+        <a href="/tournaments.html">Tournaments</a>
+        <a href="/matches.html">Live Matches</a>
+        <a href="/login.html" class="btn-primary">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="hero">
+    <div class="hero-content">
+      <h2>Welcome to Table Tennis Pro</h2>
+      <p>Track tournaments, manage matches, and dominate the leaderboard</p>
+      <a href="/sign-up.html" class="btn-primary btn-large">Get Started</a>
+    </div>
+  </main>
+
+  <section class="tournaments-preview">
+    <div class="container">
+      <h2>Featured Tournaments</h2>
+      <div class="grid" id="tournamentsGrid"></div>
+    </div>
+  </section>
+
+  <section class="leaderboard-preview">
+    <div class="container">
+      <h2>Top Players</h2>
+      <div class="leaderboard-table" id="leaderboardTable"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Table Tennis Pro. All rights reserved.</p>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>
