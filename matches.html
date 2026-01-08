@@ -26,73 +26,167 @@
     </header>
 
     <section class="matches-section">
+        <!-- Added filters for region and time -->
+        <div class="matches-filters">
+            <div class="filter-group">
+                <label>Region</label>
+                <select id="regionFilter">
+                    <option value="">All Regions</option>
+                    <option value="asia">Asia</option>
+                    <option value="europe">Europe</option>
+                    <option value="americas">Americas</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Time</label>
+                <select id="timeFilter">
+                    <option value="">All Times</option>
+                    <option value="morning">Morning (6AM-12PM)</option>
+                    <option value="afternoon">Afternoon (12PM-6PM)</option>
+                    <option value="evening">Evening (6PM-12AM)</option>
+                </select>
+            </div>
+        </div>
         <div class="matches-container" id="matchesContainer"></div>
     </section>
+
+    <div id="matchDetailModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="matchDetailContent"></div>
+        </div>
+    </div>
 
     <footer class="footer">
         <p>&copy; 2025 PingElite. All rights reserved.</p>
     </footer>
 
-    <script src="app.js"></script>
     <script>
         const demoMatches = [
             { 
                 id: 1, 
-                player1: 'Zhang Wei', 
-                player2: 'Timo Boll', 
-                score1: 3, 
-                score2: 1,
-                videoId: 'jNQXAC9IVRw'
+                player1: 'Team 1', 
+                player2: 'Team 2', 
+                score1: 7, 
+                score2: 4,
+                videoId: '0LiqiLP1RPg',
+                tournament: '| T1 | Day 1 | WTT Youth Contender Linz 2026 | Session 2',
+                date: '2026-01-08',
+                status: 'live',
+                region: 'europe',
+                time: 'morning'
             },
             { 
                 id: 2, 
-                player1: 'Ma Long', 
-                player2: 'Fan Zhendong', 
-                score1: 2, 
-                score2: 2,
-                videoId: 'dQw4w9WgXcQ'
-            },
-            { 
-                id: 3, 
-                player1: 'Dimitrij Ovtcharov', 
-                player2: 'Hugo Calderano', 
-                score1: 1, 
-                score2: 0,
-                videoId: '9bZkp7q19f0'
+                player1: 'Team 1', 
+                player2: 'Team 2', 
+                score1: 5, 
+                score2: 1,
+                videoId: 'jDGI2ZOVusM',
+                tournament: '| T2 | Day 1 | WTT Youth Contender Linz 2026 | Session 2',
+                date: '2026-01-08',
+                status: 'Live',
+                region: 'europe',
+                time: 'morning'
             }
         ];
 
-        function loadMatches() {
+        function renderMatches(matches) {
             const container = document.getElementById('matchesContainer');
             container.innerHTML = '';
-            demoMatches.forEach(match => {
+            matches.forEach(match => {
                 const card = document.createElement('div');
                 card.className = 'match-card live';
                 card.innerHTML = `
                     <div class="live-badge">🔴 LIVE</div>
-                    <div class="video-container">
-                        <iframe src="https://www.youtube.com/embed/${match.videoId}?autoplay=1" 
-                                allowfullscreen="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+                    <div class="video-container" onclick="openMatchDetail(${match.id})">
+                        <iframe src="https://www.youtube.com/embed/${match.videoId}?autoplay=0" 
+                                frameborder="0"
+                                allowfullscreen="" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                loading="lazy">
                         </iframe>
                     </div>
-                    <div class="match-players">
-                        <div class="player">
-                            <h4>${match.player1}</h4>
-                            <div class="score">${match.score1}</div>
-                        </div>
-                        <div class="vs">VS</div>
-                        <div class="player">
-                            <h4>${match.player2}</h4>
-                            <div class="score">${match.score2}</div>
+                    <div class="match-info">
+                        <div class="tournament-badge">${match.tournament}</div>
+                        <div class="match-players">
+                            <div class="player">
+                                <h4>${match.player1}</h4>
+                                <div class="score">${match.score1}</div>
+                            </div>
+                            <div class="vs">VS</div>
+                            <div class="player">
+                                <h4>${match.player2}</h4>
+                                <div class="score">${match.score2}</div>
+                            </div>
                         </div>
                     </div>
-                    <button class="btn btn-small btn-primary" onclick="window.location.href='matches/${match.id}'">Full Match</button>
+                    <button class="btn btn-small btn-primary" onclick="openMatchDetail(${match.id})">View Details</button>
                 `;
                 container.appendChild(card);
             });
         }
 
-        loadMatches();
+        function filterMatches() {
+            const regionFilter = document.getElementById('regionFilter').value;
+            const timeFilter = document.getElementById('timeFilter').value;
+
+            const filtered = demoMatches.filter(match => {
+                const regionMatch = !regionFilter || match.region === regionFilter;
+                const timeMatch = !timeFilter || match.time === timeFilter;
+                return regionMatch && timeMatch;
+            });
+
+            renderMatches(filtered);
+        }
+
+        function openMatchDetail(matchId) {
+            const match = demoMatches.find(m => m.id === matchId);
+            const modal = document.getElementById('matchDetailModal');
+            const content = document.getElementById('matchDetailContent');
+            
+            content.innerHTML = `
+                <div class="match-detail">
+                    <h2>${match.tournament}</h2>
+                    <p class="match-date">Date: ${match.date} | Status: ${match.status}</p>
+                    
+                    <div class="detail-video-container">
+                        <iframe src="https://www.youtube.com/embed/${match.videoId}?autoplay=0" 
+                                frameborder="0"
+                                allowfullscreen="" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                loading="lazy">
+                        </iframe>
+                    </div>
+                    
+                    <div class="match-scoreboard">
+                        <div class="scoreboard-player">
+                            <h3>${match.player1}</h3>
+                            <div class="scoreboard-score">${match.score1}</div>
+                        </div>
+                        <div class="vs-large">VS</div>
+                        <div class="scoreboard-player">
+                            <h3>${match.player2}</h3>
+                            <div class="scoreboard-score">${match.score2}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            modal.style.display = 'block';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMatches(demoMatches);
+            document.getElementById('regionFilter').addEventListener('change', filterMatches);
+            document.getElementById('timeFilter').addEventListener('change', filterMatches);
+
+            const modal = document.getElementById('matchDetailModal');
+            const closeBtn = document.querySelector('.close-modal');
+            closeBtn.onclick = () => modal.style.display = 'none';
+            window.onclick = (event) => {
+                if (event.target === modal) modal.style.display = 'none';
+            };
+        });
     </script>
 </body>
 </html>

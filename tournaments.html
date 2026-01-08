@@ -36,64 +36,86 @@
         <div class="tournaments-grid" id="tournamentsGrid"></div>
     </section>
 
+    <!-- Added modal for tournament details -->
+    <div id="tournamentDetailModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="tournamentDetailContent"></div>
+        </div>
+    </div>
+
     <footer class="footer">
         <p>&copy; 2025 PingElite. All rights reserved.</p>
     </footer>
 
-    <script src="app.js"></script>
     <script>
         const demoTournaments = [
             { 
                 id: 1, 
-                name: 'World Championship 2025', 
+                name: '| T1 | Day 1 | WTT Youth Contender Linz 2026 | Session 2', 
                 status: 'live', 
-                date: 'Jan 15-30, 2025',
-                location: 'Shanghai, China',
-                participants: 128,
-                maxParticipants: 256
+                date: 'Jan 8-11, 2026',
+                location: 'Linz, Austria',
+                participants: 'Ongoing',
+                maxParticipants: 'Ongoing',
+                description: 'Live matches from Day 1, Session 2 at Table 1 of the WTT Youth Contender Linz 2026. This session features youth category singles matches across various age groups, played in a single-elimination format as part of the official WTT Youth Series, with players competing for world ranking points.',
+                format: 'Single elimination',
+                prizePool: '$1000'
             },
             { 
                 id: 2, 
-                name: 'European Open', 
-                status: 'upcoming', 
-                date: 'Feb 10-25, 2025',
-                location: 'Berlin, Germany',
-                participants: 64,
-                maxParticipants: 128
+                name: '| T2 | Day 1 | WTT Youth Contender Linz 2026 | Session 2', 
+                status: 'live', 
+                date: 'Jan 8-11, 2026',
+                location: 'Linz, Austria',
+                participants: 'Ongoing',
+                maxParticipants: 'Ongoing',
+                description: 'Live matches from Day 1, Session 2 at Table 2 of the WTT Youth Contender Linz 2026. This session features youth category singles matches across various age groups, played in a single-elimination format as part of the official WTT Youth Series, with players competing for world ranking points.',
+                format: 'Single elimination',
+                prizePool: '$1000'
             },
             { 
                 id: 3, 
                 name: 'Asian Series', 
-                status: 'live', 
+                status: 'completed', 
                 date: 'Jan 20-Feb 5, 2025',
                 location: 'Tokyo, Japan',
                 participants: 96,
-                maxParticipants: 160
+                maxParticipants: 160,
+                description: 'The largest Asian tournament with multiple divisions and categories.',
+                format: 'Round robin',
+                prizePool: '$350,000'
             },
             { 
                 id: 4, 
-                name: 'Pro League 2024', 
+                name: 'Pro League 2025', 
                 status: 'completed', 
-                date: 'Dec 1-20, 2024',
+                date: 'Dec 1-20, 205',
                 location: 'Dubai, UAE',
                 participants: 256,
-                maxParticipants: 256
+                maxParticipants: 256,
+                description: 'The final championship of the 2024 season.',
+                format: 'Group stage',
+                prizePool: '$1,000,000'
             },
             { 
                 id: 5, 
-                name: 'Americas Cup', 
+                name: 'ITTF World Team Table Tennis Championships Finals London 2026', 
                 status: 'upcoming', 
-                date: 'Mar 5-20, 2025',
-                location: 'Rio de Janeiro, Brazil',
-                participants: 48,
-                maxParticipants: 96
+                date: 'April 28 to May 10, 2026',
+                location: 'London, England',
+                participants: 128,
+                maxParticipants: 128,
+                description: 'The centenary edition of the ITTF World Team Table Tennis Championships Finals in London, featuring 64 men’s teams and 64 women’s teams from around the globe competing across group and knockout stages for world team titles.',
+                format: 'Group stage followed by knockout rounds',
+                prizePool: 'Not officially announced'
             }
         ];
 
-        function loadTournaments() {
+        function renderTournaments(tournaments) {
             const grid = document.getElementById('tournamentsGrid');
             grid.innerHTML = '';
-            demoTournaments.forEach(tournament => {
+            tournaments.forEach(tournament => {
                 const card = document.createElement('div');
                 card.className = 'tournament-card';
                 card.innerHTML = `
@@ -104,39 +126,75 @@
                     <p class="tournament-date">📅 ${tournament.date}</p>
                     <p class="tournament-location">📍 ${tournament.location}</p>
                     <p class="tournament-players">👥 ${tournament.participants}/${tournament.maxParticipants} Players</p>
-                    <button class="btn btn-small btn-secondary" onclick="alert('Tournament details coming soon!')">View Details</button>
+                    <button class="btn btn-small btn-secondary" onclick="openTournamentDetail(${tournament.id})">View Details</button>
                 `;
                 grid.appendChild(card);
             });
         }
 
-        loadTournaments();
-
-        // Filter functionality
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-                e.target.classList.add('active');
-                const filter = e.target.dataset.filter;
-                const filtered = filter === 'all' ? demoTournaments : demoTournaments.filter(t => t.status === filter);
-                const grid = document.getElementById('tournamentsGrid');
-                grid.innerHTML = '';
-                filtered.forEach(tournament => {
-                    const card = document.createElement('div');
-                    card.className = 'tournament-card';
-                    card.innerHTML = `
-                        <div class="tournament-header">
-                            <h3>${tournament.name}</h3>
-                            <span class="status ${tournament.status}">${tournament.status}</span>
+        function openTournamentDetail(tournamentId) {
+            const tournament = demoTournaments.find(t => t.id === tournamentId);
+            const modal = document.getElementById('tournamentDetailModal');
+            const content = document.getElementById('tournamentDetailContent');
+            
+            content.innerHTML = `
+                <div class="tournament-detail">
+                    <h2>${tournament.name}</h2>
+                    <span class="status ${tournament.status}">${tournament.status.toUpperCase()}</span>
+                    
+                    <div class="detail-section">
+                        <h3>Details</h3>
+                        <p><strong>Date:</strong> ${tournament.date}</p>
+                        <p><strong>Location:</strong> ${tournament.location}</p>
+                        <p><strong>Format:</strong> ${tournament.format}</p>
+                        <p><strong>Prize Pool:</strong> ${tournament.prizePool}</p>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h3>Description</h3>
+                        <p>${tournament.description}</p>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h3>Participants</h3>
+                        <p>${tournament.participants} / ${tournament.maxParticipants} players registered</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${(tournament.participants/tournament.maxParticipants)*100}%"></div>
                         </div>
-                        <p class="tournament-date">📅 ${tournament.date}</p>
-                        <p class="tournament-location">📍 ${tournament.location}</p>
-                        <p class="tournament-players">👥 ${tournament.participants}/${tournament.maxParticipants} Players</p>
-                        <button class="btn btn-small btn-secondary" onclick="alert('Tournament details coming soon!')">View Details</button>
-                    `;
-                    grid.appendChild(card);
+                    </div>
+                    
+                    ${tournament.status === 'upcoming' ? `
+                        <button class="btn btn-large btn-primary" onclick="alert('Registration functionality coming soon!')">Register Now</button>
+                    ` : `
+                        <button class="btn btn-large btn-primary" onclick="alert('Tournament details view')">View Matches</button>
+                    `}
+                </div>
+            `;
+            modal.style.display = 'block';
+        }
+
+        function loadAndFilterTournaments(filterStatus = 'all') {
+            const filtered = filterStatus === 'all' ? demoTournaments : demoTournaments.filter(t => t.status === filterStatus);
+            renderTournaments(filtered);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadAndFilterTournaments();
+
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                    loadAndFilterTournaments(e.target.dataset.filter);
                 });
             });
+
+            const modal = document.getElementById('tournamentDetailModal');
+            const closeBtn = document.querySelector('.close-modal');
+            closeBtn.onclick = () => modal.style.display = 'none';
+            window.onclick = (event) => {
+                if (event.target === modal) modal.style.display = 'none';
+            };
         });
     </script>
 </body>
