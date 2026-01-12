@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - PingElite</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Keep profile section centered and match dark theme */
+        .profile-section {
+            display: flex;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        .profile-card {
+            max-width: 480px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 1.5rem;
+            border-radius: 12px;
+            background-color: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.04);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.75rem 0.9rem;
+            background-color: #0b0c10;
+            color: #e6eef8;
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        /* Let existing .btn classes control colors — keep sizing consistent */
+        button {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        /* Secondary button (Change Password) style fallback */
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid rgba(0,200,255,0.15);
+            color: #74e0ff;
+        }
+
+        @media (max-width: 768px) {
+            .profile-card {
+                width: 92%;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">⚡ PingElite</div>
+            <div class="nav-links">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="profile.html" class="nav-link active">Profile</a>
+                <a href="index.html" class="nav-link" id="logoutLink">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1>Your Profile</h1>
+        <p>Manage your account details</p>
+    </header>
+
+    <section class="profile-section">
+        <div class="profile-card">
+            <form id="profileForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="email" disabled>
+                </div>
+                <div class="form-group">
+                    <label>Country</label>
+                    <input type="text" id="country">
+                </div>
+                <button type="submit" class="btn btn-large btn-primary">Save Changes</button>
+                <p id="saveMessage" style="display:none; margin-top:1rem;"></p>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2025 PingElite. All rights reserved.</p>
+    </footer>
+
+    <script type="module">
+        import { auth, db, onAuthStateChanged, signOut, rtdbRef, rtdbGet, rtdbUpdate, updateProfile } from './firebase.js';
+
+        const profileForm = document.getElementById('profileForm');
+        const saveMessage = document.getElementById('saveMessage');
+        const logoutLink = document.getElementById('logoutLink');
+
+        logoutLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            signOut(auth).then(() => window.location.href = 'index.html');
+        });
+
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            document.getElementById('email').value = user.email || '';
+
+            try {
+                const snap = await rtdbGet(rtdbRef(db, 'users/' + user.uid));
+                const data = snap.exists() ? snap.val() : {};
+                document.getElementById('name').value = data.name || user.displayName || '';
+                document.getElementById('country').value = data.country || '';
+            } catch (err) {
+                console.error('Failed to load profile:', err);
+            }
+        });
+
+        profileForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const user = auth.currentUser;
+            if (!user) return window.location.href = 'login.html';
+
+            const name = document.getElementById('name').value;
+            const country = document.getElementById('country').value;
+
+            try {
+                // Update Auth displayName
+                await updateProfile(user, { displayName: name });
+
+                // Update Realtime Database
+                await rtdbUpdate(rtdbRef(db, 'users/' + user.uid), {
+                    name,
+                    country
+                });
+
+                saveMessage.style.display = 'block';
+                saveMessage.style.color = '#00aa00';
+                saveMessage.textContent = 'Profile updated successfully.';
+            } catch (err) {
+                saveMessage.style.display = 'block';
+                saveMessage.style.color = '#ff006e';
+                saveMessage.textContent = 'Failed to update profile: ' + (err.message || 'Try again');
+            }
+        });
+
+        // Add change password functionality
+        const changePasswordButton = document.createElement('button');
+        changePasswordButton.textContent = 'Change Password';
+        changePasswordButton.className = 'btn btn-large btn-secondary';
+        changePasswordButton.style.marginTop = '1rem';
+        changePasswordButton.addEventListener('click', async () => {
+            const newPassword = prompt('Enter your new password:');
+            if (newPassword) {
+                try {
+                    await auth.currentUser.updatePassword(newPassword);
+                    alert('Password changed successfully!');
+                } catch (err) {
+                    console.error('Failed to change password:', err);
+                    alert('Failed to change password. Please try again.');
+                }
+            }
+        });
+        profileForm.appendChild(changePasswordButton);
+    </script>
+</body>
+</html>

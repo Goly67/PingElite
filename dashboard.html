@@ -5,6 +5,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - PingElite</title>
     <link rel="stylesheet" href="styles.css">
+    <style>
+        .matches-list {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .recent-activity {
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+
+        .recent-activity h2 {
+            text-align: center;
+            max-width: 1100px;
+            margin: 0 auto 1rem auto;
+        }
+
+        /* make the no-matches message sit under the header centered */
+        #recentMatches {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            color: #cfd8e3;
+        }
+    </style>
 </head>
 <body>
     <nav class="navbar">
@@ -55,23 +83,48 @@
         <p>&copy; 2025 PingElite. All rights reserved.</p>
     </footer>
 
-    <script>
+    <script type="module">
+        import { auth, db, onAuthStateChanged, signOut, rtdbRef, rtdbGet } from './firebase.js';
+
         function logout() {
-            localStorage.removeItem('token');
-            window.location.href = 'index.html';
+            signOut(auth).then(() => {
+                window.location.href = 'index.html';
+            });
         }
 
-        // Load player data
-        fetch('/api/user/profile', {
-            headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') }
-        })
-            .then(res => res.json())
-            .then(user => {
-                document.getElementById('playerName').textContent = user.name;
-                document.getElementById('eloRating').textContent = user.elo;
-                document.getElementById('winRate').textContent = ((user.wins / (user.wins + user.losses)) * 100).toFixed(1) + '%';
-                document.getElementById('playerRank').textContent = '#' + user.rank;
-            });
+        // expose logout for inline onclick in nav
+        window.logout = logout;
+
+        // Load player data using Firebase Auth + Realtime Database
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            try {
+                const snap = await rtdbGet(rtdbRef(db, 'users/' + user.uid));
+                const data = snap.exists() ? snap.val() : null;
+
+                document.getElementById('playerName').textContent = data?.name || user.displayName || 'Player';
+                document.getElementById('eloRating').textContent = data?.elo ?? '0';
+                document.getElementById('winRate').textContent = data?.winRate ?? '0%';
+                document.getElementById('playerRank').textContent = data?.rank ?? '—';
+
+                const recentMatchesContainer = document.getElementById('recentMatches');
+                if (data?.recentMatches?.length) {
+                    data.recentMatches.forEach(match => {
+                        const matchElement = document.createElement('div');
+                        matchElement.textContent = `Upcoming: ${match.details}`;
+                        recentMatchesContainer.appendChild(matchElement);
+                    });
+                } else {
+                    recentMatchesContainer.textContent = 'No recent matches';
+                }
+            } catch (err) {
+                console.error('Failed to load profile:', err);
+            }
+        });
     </script>
 </body>
 </html>

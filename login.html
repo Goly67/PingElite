@@ -10,7 +10,7 @@
     <div class="auth-container">
         <div class="auth-card">
             <h1>Welcome Back</h1>
-            <form id="loginForm" onsubmit="handleLogin(event)">
+            <form id="loginForm">
                 <div class="form-group">
                     <label>Email Address</label>
                     <input type="email" id="email" placeholder="you@example.com" required>
@@ -22,11 +22,17 @@
                 <button type="submit" class="btn btn-large btn-primary">Login</button>
                 <p id="errorMessage" style="color: #ff006e; margin-top: 1rem; text-align: center; display: none;"></p>
             </form>
+            <div style="height: 1.5rem;"></div>
+            <div class="form-group">
+                <button id="googleSignIn" class="btn btn-large btn-secondary">Sign in with Google</button>
+            </div>
             <p class="auth-link">Don't have an account? <a href="sign-up.html">Create one</a></p>
         </div>
     </div>
 
-    <script>
+    <script type="module">
+        import { auth, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider } from './firebase.js';
+
         async function handleLogin(event) {
             event.preventDefault();
             const email = document.getElementById('email').value;
@@ -34,25 +40,30 @@
             const errorMsg = document.getElementById('errorMessage');
 
             try {
-                const res = await fetch('http://localhost:3000/api/auth/login', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email, password })
-                });
-
-                if (res.ok) {
-                    const data = await res.json();
-                    localStorage.setItem('token', data.token);
-                    localStorage.setItem('user', JSON.stringify(data.user));
-                    window.location.href = 'dashboard.html';
-                } else {
-                    throw new Error('Login failed');
-                }
+                const userCredential = await signInWithEmailAndPassword(auth, email, password);
+                // Signed in
+                window.location.href = 'dashboard.html';
             } catch (err) {
                 errorMsg.style.display = 'block';
-                errorMsg.textContent = '✓ Demo Mode: Login disabled. Browse public pages or check backend is running on http://localhost:3000';
+                errorMsg.textContent = 'Login failed: ' + (err.message || 'Check credentials');
             }
         }
+
+        async function handleGoogleSignIn() {
+            const provider = new GoogleAuthProvider();
+            try {
+                const result = await signInWithPopup(auth, provider);
+                // Signed in successfully
+                window.location.href = 'dashboard.html';
+            } catch (err) {
+                console.error('Google Sign-In failed:', err);
+                alert('Google Sign-In failed. Please try again.');
+            }
+        }
+
+        // Attach submit handler to the login form
+        document.getElementById('loginForm').addEventListener('submit', handleLogin);
+        document.getElementById('googleSignIn').addEventListener('click', handleGoogleSignIn);
     </script>
 </body>
 </html>

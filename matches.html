@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Live Matches - PingElite</title>
+    <title>Replay Matches - PingElite</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -14,15 +14,15 @@
                 <a href="index.html" class="nav-link">Home</a>
                 <a href="leaderboard.html" class="nav-link">Leaderboard</a>
                 <a href="tournaments.html" class="nav-link">Tournaments</a>
-                <a href="matches.html" class="nav-link active">Live Matches</a>
+                <a href="matches.html" class="nav-link active">Replay Matches</a>
                 <a href="login.html" class="nav-link btn-primary">Login</a>
             </div>
         </div>
     </nav>
 
     <header class="page-header">
-        <h1>Live Matches</h1>
-        <p>Watch matches in real-time</p>
+        <h1>Replay Matches</h1>
+        <p>Watch match replays and highlights</p>
     </header>
 
     <section class="matches-section">
@@ -72,9 +72,10 @@
                 videoId: '0LiqiLP1RPg',
                 tournament: '| T1 | Day 1 | WTT Youth Contender Linz 2026 | Session 2',
                 date: '2026-01-08',
-                status: 'live',
+                status: 'replay',
                 region: 'europe',
-                time: 'morning'
+                time: 'morning',
+                startTime: Date.now() - (15 * 60 * 1000) // Started 15 minutes ago
             },
             { 
                 id: 2, 
@@ -85,9 +86,10 @@
                 videoId: 'jDGI2ZOVusM',
                 tournament: '| T2 | Day 1 | WTT Youth Contender Linz 2026 | Session 2',
                 date: '2026-01-08',
-                status: 'Live',
+                status: 'replay',
                 region: 'europe',
-                time: 'morning'
+                time: 'morning',
+                startTime: Date.now() - (8 * 60 * 1000) // Started 8 minutes ago
             }
         ];
 
@@ -96,9 +98,11 @@
             container.innerHTML = '';
             matches.forEach(match => {
                 const card = document.createElement('div');
-                card.className = 'match-card live';
-                card.innerHTML = `
-                    <div class="live-badge">🔴 LIVE</div>
+                    const statusClass = (match.status || '').toString().toLowerCase();
+                    card.className = `match-card ${statusClass}`;
+                    const badgeText = statusClass === 'replay' ? '▶️ REPLAY' : (match.status || '').toUpperCase();
+                    card.innerHTML = `
+                        <div class="status-badge">${badgeText}</div>
                     <div class="video-container" onclick="openMatchDetail(${match.id})">
                         <iframe src="https://www.youtube.com/embed/${match.videoId}?autoplay=0" 
                                 frameborder="0"
@@ -150,6 +154,7 @@
                     <h2>${match.tournament}</h2>
                     <p class="match-date">Date: ${match.date} | Status: ${match.status}</p>
                     
+                    
                     <div class="detail-video-container">
                         <iframe src="https://www.youtube.com/embed/${match.videoId}?autoplay=0" 
                                 frameborder="0"
@@ -173,6 +178,7 @@
                 </div>
             `;
             modal.style.display = 'block';
+            
         }
 
         document.addEventListener('DOMContentLoaded', () => {

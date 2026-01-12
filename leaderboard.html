@@ -16,7 +16,7 @@
                 <a href="index.html" class="nav-link">Home</a>
                 <a href="leaderboard.html" class="nav-link active">Leaderboard</a>
                 <a href="tournaments.html" class="nav-link">Tournaments</a>
-                <a href="matches.html" class="nav-link">Live Matches</a>
+                <a href="matches.html" class="nav-link">Replay Matches</a>
                 <a href="login.html" class="nav-link btn-primary">Login</a>
             </div>
         </div>
@@ -34,11 +34,6 @@
                 <option value="europe">Europe</option>
                 <option value="asia">Asia</option>
                 <option value="americas">Americas</option>
-            </select>
-            <select id="timeFilter" class="filter-select">
-                <option value="all-time">All Time</option>
-                <option value="monthly">This Month</option>
-                <option value="weekly">This Week</option>
             </select>
         </div>
 
@@ -61,119 +56,18 @@
         <p>&copy; 2025 PingElite. All rights reserved.</p>
     </footer>
 
-    <script src="app.js"></script>
     <script>
         const demoPlayers = [
-    {
-        id: 1,
-        name: 'Tiago Abiodun',
-        elo: 3870,
-        wins: null,
-        losses: null,
-        country: 'Portugal',
-        flag: 'https://flagcdn.com/24x18/pt.png',
-        region: 'europe',
-        ranking: 23
-    },
-    {
-        id: 2,
-        name: 'Samuel Arpas',
-        elo: 3740,
-        wins: null,
-        losses: null,
-        country: 'Slovakia',
-        flag: 'https://flagcdn.com/24x18/sk.png',
-        region: 'europe',
-        ranking: 24
-    },
-    {
-        id: 3,
-        name: 'Mykhailo Lovha',
-        elo: 3710,
-        wins: null,
-        losses: null,
-        country: 'Slovakia',
-        flag: 'https://flagcdn.com/24x18/sk.png',
-        region: 'europe',
-        ranking: 25
-    },
-    {
-        id: 4,
-        name: 'Robert Istrate',
-        elo: 3555,
-        wins: null,
-        losses: null,
-        country: 'Romania',
-        flag: 'https://flagcdn.com/24x18/ro.png',
-        region: 'europe',
-        ranking: 29
-    },
-    {
-        id: 5,
-        name: 'Damian Floro',
-        elo: 2270,
-        wins: null,
-        losses: null,
-        country: 'Slovakia',
-        flag: 'https://flagcdn.com/24x18/sk.png',
-        region: 'europe',
-        ranking: 60
-    },
-    {
-        id: 6,
-        name: 'Robert Podar',
-        elo: 2210,
-        wins: null,
-        losses: null,
-        country: 'Romania',
-        flag: 'https://flagcdn.com/24x18/ro.png',
-        region: 'europe',
-        ranking: 66
-    },
-    {
-        id: 7,
-        name: 'Jindrich Moravek',
-        elo: 2010,
-        wins: null,
-        losses: null,
-        country: 'Czech Republic',
-        flag: 'https://flagcdn.com/24x18/cz.png',
-        region: 'europe',
-        ranking: 69
-    },
-    {
-        id: 8,
-        name: 'Noah Hersel',
-        elo: 1995,
-        wins: null,
-        losses: null,
-        country: 'Germany',
-        flag: 'https://flagcdn.com/24x18/de.png',
-        region: 'europe',
-        ranking: 70
-    },
-    {
-        id: 9,
-        name: 'Noah Vitel',
-        elo: 1920,
-        wins: null,
-        losses: null,
-        country: 'France',
-        flag: 'https://flagcdn.com/24x18/fr.png',
-        region: 'europe',
-        ranking: 75
-    },
-    {
-        id: 10,
-        name: 'Julian Rzihauschek',
-        elo: 1880,
-        wins: null,
-        losses: null,
-        country: 'Austria',
-        flag: 'https://flagcdn.com/24x18/at.png',
-        region: 'europe',
-        ranking: 77
-    }
+    { id: 1, name: 'Mykhailo LOVHA', elo: 3710, wins: 4, losses: 0, country: 'Ukraine', flag: null, region: 'europe', ranking: 1 },
+    { id: 2, name: 'Robert ISTRATE', elo: 3555, wins: 3, losses: 1, country: 'Romania', flag: null, region: 'europe', ranking: 2 },
+    { id: 3, name: 'Tiago ABIODUN', elo: 3870, wins: 2, losses: 1, country: 'Portugal', flag: null, region: 'europe', ranking: 3 },
+    { id: 4, name: 'Jindrich MORAVEK', elo: 2010, wins: 2, losses: 1, country: 'Czech Republic', flag: null, region: 'europe', ranking: 4 },
+    { id: 5, name: 'Robert PODAR', elo: 2210, wins: 1, losses: 1, country: 'Romania', flag: null, region: 'europe', ranking: 5 },
+    { id: 6, name: 'Damian FLORO', elo: 2270, wins: 1, losses: 1, country: 'Slovakia', flag: null, region: 'europe', ranking: 6 },
+    { id: 7, name: 'Adela BRHELOVA', elo: 1995, wins: 4, losses: 0, country: 'Czech Republic', flag: null, region: 'europe', ranking: 7 },
+    { id: 8, name: 'Miku MATSUSHIMA', elo: 2100, wins: 3, losses: 0, country: 'Japan', flag: null, region: 'asia', ranking: 8 },
+    { id: 9, name: 'Enya HU', elo: 1880, wins: 3, losses: 1, country: 'China', flag: null, region: 'asia', ranking: 9 },
+    { id: 10, name: 'Phatsaraphon WONGLAKHON', elo: 1800, wins: 3, losses: 1, country: 'Thailand', flag: null, region: 'asia', ranking: 10 }
 ];
 
         function filterPlayers() {

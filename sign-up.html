@@ -10,7 +10,7 @@
     <div class="auth-container">
         <div class="auth-card">
             <h1>Create Account</h1>
-            <form id="signupForm" onsubmit="handleSignup(event)">
+            <form id="signupForm">
                 <div class="form-group">
                     <label>Full Name</label>
                     <input type="text" id="name" required>
@@ -30,11 +30,16 @@
                 <button type="submit" class="btn btn-large btn-primary">Sign Up</button>
                 <p id="successMessage" style="color: #00aa00; margin-top: 1rem; text-align: center; display: none;"></p>
             </form>
+            <div class="form-group" style="margin-top: 1rem;">
+                <button id="googleSignUp" class="btn btn-large btn-secondary">Sign up with Google</button>
+            </div>
             <p class="auth-link">Already have an account? <a href="login.html">Login</a></p>
         </div>
     </div>
 
-    <script>
+    <script type="module">
+        import { auth, db, createUserWithEmailAndPassword, rtdbRef, rtdbSet, updateProfile, signInWithPopup, GoogleAuthProvider } from './firebase.js';
+
         async function handleSignup(event) {
             event.preventDefault();
             const name = document.getElementById('name').value;
@@ -43,15 +48,52 @@
             const country = document.getElementById('country').value;
             const successMsg = document.getElementById('successMessage');
 
-            successMsg.style.display = 'block';
-            successMsg.textContent = '✓ Account created successfully! Redirecting to dashboard...';
-            
-            setTimeout(() => {
-                localStorage.setItem('token', 'demo-token-' + Date.now());
-                localStorage.setItem('user', JSON.stringify({ name, email, country }));
-                window.location.href = 'dashboard.html';
-            }, 1500);
+            try {
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const uid = userCredential.user.uid;
+
+                // Save profile in Realtime Database
+                await rtdbSet(rtdbRef(db, 'users/' + uid), {
+                    name,
+                    email,
+                    country,
+                    elo: 1200,
+                    wins: 0,
+                    losses: 0,
+                    rank: null
+                });
+
+                // Update Auth profile displayName
+                await updateProfile(auth.currentUser, { displayName: name });
+
+                successMsg.style.display = 'block';
+                successMsg.textContent = '✓ Account created successfully! Redirecting to dashboard...';
+
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1000);
+            } catch (err) {
+                successMsg.style.display = 'block';
+                successMsg.style.color = '#ff006e';
+                successMsg.textContent = 'Sign up failed: ' + (err.message || 'Try again');
+            }
         }
+
+        async function handleGoogleSignUp() {
+            const provider = new GoogleAuthProvider();
+            try {
+                const result = await signInWithPopup(auth, provider);
+                // Signed in successfully
+                window.location.href = 'dashboard.html';
+            } catch (err) {
+                console.error('Google Sign-Up failed:', err);
+                alert('Google Sign-Up failed. Please try again.');
+            }
+        }
+
+        // Attach submit handler (module scope) to the form
+        document.getElementById('signupForm').addEventListener('submit', handleSignup);
+        document.getElementById('googleSignUp').addEventListener('click', handleGoogleSignUp);
     </script>
 </body>
 </html>
